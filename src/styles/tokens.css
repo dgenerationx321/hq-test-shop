@@ -1,0 +1,153 @@
+/*
+ * Design tokens: warm paper, near-black ink, one ink-green accent.
+ * Thin 1px borders instead of shadows; no gradients.
+ *
+ * Contrast ratios (WCAG 2.2, computed from the hex values below).
+ * AA needs 4.5:1 for text, 3:1 for UI components and focus indicators.
+ *
+ * Light theme                                   ratio
+ *   --color-text    on --color-bg               15.49
+ *   --color-text    on --color-surface          16.44
+ *   --color-muted   on --color-bg                6.14
+ *   --color-muted   on --color-surface           6.51
+ *   --color-done    on --color-bg                4.95
+ *   --color-accent  on --color-bg                7.06  (links, focus ring)
+ *   --color-accent  on --color-surface           7.50
+ *   --color-on-accent on --color-accent          7.50  (text on filled accent)
+ *   --color-danger  on --color-bg                6.73
+ *   --color-border-strong on --color-bg          3.32  (control outlines)
+ *   --color-border-strong on --color-surface     3.53
+ *   --color-border (decorative dividers only)    1.48  (not relied on)
+ *
+ * Dark theme                                    ratio
+ *   --color-text    on --color-bg               14.97
+ *   --color-text    on --color-surface          13.99
+ *   --color-muted   on --color-bg                7.16
+ *   --color-muted   on --color-surface           6.70
+ *   --color-done    on --color-bg                6.26
+ *   --color-accent  on --color-bg                8.97  (links, focus ring)
+ *   --color-accent  on --color-surface           8.38
+ *   --color-on-accent on --color-accent          9.21
+ *   --color-danger  on --color-bg                7.52
+ *   --color-border-strong on --color-bg          4.25  (control outlines)
+ *   --color-border-strong on --color-surface     3.97
+ *   --color-border (decorative dividers only)    1.62  (not relied on)
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light theme (default) */
+  --color-bg: #f6f1e7;
+  --color-surface: #fbf8f1;
+  --color-text: #1a1a17;
+  --color-muted: #5c5a52;
+  --color-done: #6b685e;
+  --color-border: #cfc8b6;
+  --color-border-strong: #8a8470;
+  --color-accent: #1f5b45;
+  --color-on-accent: #fbf8f1;
+  --color-danger: #9b2c1f;
+  --color-focus: var(--color-accent);
+
+  /* Typography */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Hanken Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+
+  --leading-tight: 1.15;
+  --leading-body: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 650;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Radii and borders */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --border-width: 1px;
+  --border: var(--border-width) solid var(--color-border);
+  --border-control: var(--border-width) solid var(--color-border-strong);
+
+  /* Focus ring */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-ring: var(--focus-width) solid var(--color-focus);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --content-width: 40rem;
+}
+
+/* Dark theme: follows the system unless the page forces light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #141512;
+    --color-surface: #1b1c18;
+    --color-text: #ece8dd;
+    --color-muted: #a5a296;
+    --color-done: #9a978b;
+    --color-border: #3a3b33;
+    --color-border-strong: #7d7a6c;
+    --color-accent: #7cc4a2;
+    --color-on-accent: #10120f;
+    --color-danger: #f08a78;
+  }
+}
+
+/* Explicit override, wins over the system preference. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #141512;
+  --color-surface: #1b1c18;
+  --color-text: #ece8dd;
+  --color-muted: #a5a296;
+  --color-done: #9a978b;
+  --color-border: #3a3b33;
+  --color-border-strong: #7d7a6c;
+  --color-accent: #7cc4a2;
+  --color-on-accent: #10120f;
+  --color-danger: #f08a78;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Reduced motion: no transitions or animations. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
