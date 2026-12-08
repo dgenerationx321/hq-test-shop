@@ -1,0 +1,1 @@
+abhi hum hq ko test kar rhe hai toh simple sa ek to do list app banao react par bus design ai slop nahi lagna chahiye .. ish todo list mei sb kuch hona chahiye add, edit list bhi pure virtualixzation k sath smjh rhe aur design modern aur without ai slop rahe 
