@@ -1,0 +1,43 @@
+.task-list {
+  max-height: min(65vh, 40rem);
+  overflow-y: auto;
+  border: var(--border-control);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.task-list__rows {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows are positioned by the virtualizer; they size to their content. */
+.task-list__rows > li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.empty-state {
+  padding: var(--space-7) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.empty-state__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.empty-state__hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
