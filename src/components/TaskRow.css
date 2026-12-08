@@ -1,0 +1,96 @@
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-bottom: var(--border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.task-row:hover,
+.task-row:focus-within {
+  background: var(--color-bg);
+}
+
+.task-row__check {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.task-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-row__title {
+  display: block;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.task-row__title[hidden] {
+  display: none;
+}
+
+/* Done: struck through and quieter, but still above AA contrast. */
+.task-row--done .task-row__title {
+  color: var(--color-done);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.task-row__input {
+  width: 100%;
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-control);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.task-row__actions {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+}
+
+.task-row__btn {
+  min-height: 2rem;
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.task-row__btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+.task-row__btn--danger:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.task-row__check:focus-visible,
+.task-row__input:focus-visible,
+.task-row__btn:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
