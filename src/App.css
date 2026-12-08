@@ -1,0 +1,62 @@
+.app {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.app__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+}
+
+/* Theme toggle (ThemeToggle.tsx) */
+.theme-toggle {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  border: var(--border-control);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.theme-toggle__option {
+  position: relative;
+}
+
+.theme-toggle__radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-toggle__label {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text);
+}
+
+.theme-toggle__radio:checked + .theme-toggle__label {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.theme-toggle__radio:focus-visible + .theme-toggle__label {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
