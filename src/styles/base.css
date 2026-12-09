@@ -86,6 +86,12 @@ textarea {
   border-radius: var(--radius-md);
 }
 
+/* The browser default placeholder (#757575) fails 4.5:1 on both surfaces. */
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
 button {
   padding: var(--space-2) var(--space-4);
   background: transparent;
